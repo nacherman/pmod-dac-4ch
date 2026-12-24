@@ -1,0 +1,10 @@
+SS 220 nF typ, typ: EN 151 ms, rails valid 178 ms, outputs on 301 ms at +12.37/-12.46 V; peak 156 mA, lowest input 3.00 V; end +12.37/-12.46, 110 mA
+SS 220 nF typ, worst, 4x5k DC (8 mA on one rail, half on each here): EN 151 ms, rails valid 178 ms, outputs on 301 ms at +12.23/-12.30 V; peak 158 mA, lowest input 2.69 V; end +12.24/-12.27, 157 mA
+SS slow, typ: EN 151 ms, rails valid 202 ms, outputs on 301 ms at +12.37/-12.46 V; peak 112 mA, lowest input 2.99 V; end +12.37/-12.46, 5 mA
+SS slow, worst, 4x5k DC (8 mA on one rail, half on each here): EN 151 ms, rails valid 202 ms, outputs on 301 ms at +12.23/-12.30 V; peak 149 mA, lowest input 2.70 V; end +12.24/-12.27, 128 mA
+SS fast, typ: EN 151 ms, rails valid 168 ms, outputs on 301 ms at +12.37/-12.46 V; peak 176 mA, lowest input 3.00 V; end +12.37/-12.46, 111 mA
+SS fast, worst, 4x5k DC (8 mA on one rail, half on each here): EN 151 ms, rails valid 169 ms, outputs on 301 ms at +12.23/-12.30 V; peak 158 mA, lowest input 2.69 V; end +12.24/-12.27, 157 mA
+100 ohm on one output 0.4-0.9 s, min limiter: converter trips 3x, load connected 0.0 % of the time, rails with switches closed min +10.4 V; afterwards +12.24/-12.27 V, vin 2.94, lowest vin after restart 2.68, SS left at restart 0.03 V
+100 ohm on one output 0.4-0.9 s, nom limiter: converter trips 2x, load connected 0.1 % of the time, rails with switches closed min +10.0 V; afterwards +12.37/-12.46 V, vin 3.30, lowest vin after restart 3.29, SS left at restart 0.03 V
+100 ohm on one output 0.4-0.9 s, max limiter: converter trips 2x, load connected 0.1 % of the time, rails with switches closed min +10.0 V; afterwards +12.37/-12.46 V, vin 3.45, lowest vin after restart 3.44, SS left at restart 0.03 V
+supervisor at 2.76 V (temperature limit), worst load: switch on at the end 1.0 rails 12.24/12.27 lowest input 2.68

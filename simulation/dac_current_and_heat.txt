@@ -1,0 +1,22 @@
+SELFTEST strip 20 x 0.5 mm, 1 A: 22.67 mV, by hand 22.67 mV; density 57.1 A/mm2, by hand 57.1
+== pmod_dac4.kicad_pcb, 43.2 x 47.4 mm. DC current, worst corner: 4 x 10 V DC into 5 kohm, 217 mA from the Pmod port
+peak density = 99.95 % value of the net on each layer (leaves out the single cells at pad corners)
+net                  mA  largest drop mV  at           peak A/mm2 top/gnd/supply/bottom  busiest via mA
++3V3              219.1             1.66  R105.1            9.8     0.0     4.8     4.7            77.3
+Net-(U501-OUT)    155.0             0.21  FB501.1          13.3     0.0     0.0     0.0             0.0
++3V3_SW           155.0             0.82  L501.1           12.1     0.0     6.7     0.0           155.0
+Net-(U505-SW)     155.0             0.29  U505.9           22.9     0.0     0.0     0.0             0.0
+Net-(U505-VO)      18.3             0.08  R508.1            1.9     0.0     0.0     0.0             0.0
++12V               18.3             0.48  U101.8            2.0     0.0     1.2     1.4            18.3
+-12V                8.0             0.13  U101.4            0.7     0.0     0.4     0.0             8.0
++1V8               43.3             0.95  U601.25           3.4     0.0     8.1     0.0            43.3
+GND               219.1             0.15  U505.11           1.0     1.2     0.3     0.9            19.0
+largest density 22.9 A/mm2, busiest via 155 mA. By hand for comparison: 0.217 A in a 0.3 mm wide 35 um track is 21 A/mm2
+copper coverage top/gnd/supply/bottom: 73 % / 93 % / 85 % / 88 %
+SELFTEST uniform 0.5 W: 13.52 K, by hand 13.57 K
+power balance, worst corner: input 0.64 W - loads 0.08 W = 0.56 W, sum of the parts 0.58 W
+typical, 4 x 10 V DC into 5 kohm, 158 mA: 0.44 W on the board; board mean +12.0 K, warmest +13.2 K at (32, 28) mm; chips, K above air: U101 +18, U201 +19, U505 +14, U502 +15, U601 +12, U701 +13, U501 +13
+worst corner, 4 x 10 V DC into 5 kohm, 217 mA: 0.58 W on the board; board mean +15.7 K, warmest +17.8 K at (36, 37) mm; chips, K above air: U101 +23, U201 +24, U505 +20, U502 +20, U601 +16, U701 +17, U501 +17
+worst corner, weaker cooling h = 6: 0.58 W on the board; board mean +23.5 K, warmest +25.7 K at (36, 37) mm; chips, K above air: U101 +31, U201 +32, U505 +28, U502 +28, U601 +24, U701 +25, U501 +25
+heaviest overload that need not trip: CH1 at 6 V with 30 mA: 0.79 W on the board; board mean +21.4 K, warmest +23.5 K at (11, 20) mm; chips, K above air: U101 +43, U201 +29, U505 +25, U502 +25, U601 +22, U701 +22, U501 +22
+highest chip temperature above air: 43 K; ambient limits: CS43131 +70 C, others +85 C or more

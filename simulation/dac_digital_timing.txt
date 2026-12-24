@@ -1,0 +1,4 @@
+Calculated, ns. Host skew 2 ns assumed, translator delays from the data sheets, host series resistance 200 ohm, 15 pF.
+== TIMING (200 ohm in host, 15 pF; tr adds 0.69RC)
+DAC slave mode 96 k, SCLK 6.144: data launched on falling SCLK: setup margin 55.9, hold margin 60.9 ns
+DAC slave mode 192 k, SCLK 12.288: data launched on falling SCLK: setup margin 19.3, hold margin 24.3 ns

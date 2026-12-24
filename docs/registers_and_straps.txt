@@ -1,0 +1,58 @@
+Registers and strap pins, checked against the data sheet. Pmod DAC.
+Method: every value was computed bit by bit from the register tables of the data sheet; the pin nets come from the netlist of this schematic.
+Nothing was tested on hardware.
+Data sheet: CS43131, DS1155F2 (Cirrus Logic).
+
+REGISTERS, in the order of the README, the same for both chips
+register                    reset        we write           bits
+0x1000B sample rate         0x01         0x04 or 0x06       ASP_SPRATE = 0100 (96 kHz) or 0110 (192 kHz)
+0x90000 PCM filter          0x02         0x00               HIGH_PASS = 0 off; fast filter
+0x90001 volume B            0x78 -60 dB  0x00               0 dB
+0x90002 volume A            0x78 -60 dB  0x00               0 dB
+0x90003 PCM signal control  0xA8         0xA0               PCM_AMUTE = 0, no automatic mute
+0xB0000 Class H             0x1E         0x1C               HV_EN = 0 (VP can be below 3.3 V); ADPT_PWR = 111
+0x80000 output control      0x30         0x20               OUT_FS = 10, 1.41 V; only while PDN_HP = 1
+0x10006 system clock        0x06         0x02, then 0x00    MCLK_INT = 0 (24.576 MHz); source: RCO, then external
+                                         wait 150 us        wait after the change of the clock source
+0x10010 / 0x80032           -            0x99 / 0x20        switch-on sequence, step 1
+0x20000 power down control  0xFE         0xBE, then 0xAE    PDN_ASP = 0, then PDN_HP = 0; PDN_XTAL stays 1
+                                         wait 12 ms         (external clock, no crystal)
+0x80032 / 0x10010           -            0x00 / 0x00        switch-on sequence, step 5
+Not written, reset values used: slave mode, I2S, 64 SCLK per frame, 24 bit, MSB first.
+
+Before power-off (section 5.6.1)
+0xF0010 old value AND 0xFE    PDN_DONE interrupt unmasked
+0x20000 = 0xBE                old value 0xAE OR 0x10: PDN_HP = 1
+0xF0000 read until bit 0 = 1  PDN_DONE_INT
+0x20000 = 0xFE                0xBE OR 0x40: PDN_ASP = 1
+RESET low, then the supply may go in any order
+
+Why the reset values are not enough
+- Volume -60 dB: about 11 mV instead of 11 V at full scale.
+- 0x20000 = 0xFE: serial port and outputs are off. The switch-on sequence of section 5.7.1 is required every time.
+- Sample rate 44.1 kHz; it must be programmed in slave mode too.
+- High-pass filter on: no DC at the output.
+
+STRAP PINS (U601 = chip A, U701 = chip B)
+pin                       on the board              data sheet                                               result
+ADR (30) chip A           GND                       pull-down to GND: address bits 00                        right, 0x30
+ADR (30) chip B           +1V8 = VL                 pull-up to VL: address bits 11                           right, 0x33
+XTO (36)                  GND                       figure 2-1, external MCLK                                right
+XTI/MCLK (37)             24.576 MHz, 33 ohm        one of the nominal frequencies 22.5792 or 24.576 MHz     right
+HP_DETECT, HPINA, HPINB   GND                       both functions are off after reset; never set HP_IN_EN   right
+HPREFA, HPREFB            GND                       figure 2-1                                               right
+INT, TSO, CLKOUT, DSD     open                      INT is open-drain, the DSD pins have weak pull-downs     right
+RESET                     100k to GND, host via 1k  low at least 1 ms, then wait 1.5 ms                      right
+Supplies: VP first, VP = 3.3 V feeds the 1.8 V regulator; VL, VD, VA and VCP share one net.
+
+Output order: output B (pin 16) = CH1 and CH3, output A (pin 14) = CH2 and CH4. Swap the two slots in the host. PCM_SWAP_CHAN in the chip
+needs 16 calibration writes first (section 5.11.1) and is not used.
+Gain drift of the chip: 100 ppm/K typical, no maximum given (HV_EN = 0). That is about 1 mV/K at 10 V.
+
+OPEN POINTS (not verified)
+- The data sheet does not say in words which slot feeds output A. Check it once with a tone in one slot.
+- Input thresholds of RESET (VP domain) are not given in table 3-13. A 3.3 V CMOS level from the same supply should be right.
+- Phase noise of the clock below 12 kHz: not given for the oscillator. From 12 kHz to 20 MHz it is 0.7 ps, far below the mask in figure 4-14.
+- Duty cycle of the clock: the oscillator may use all of the 45-55 % that the chip allows. What the clock buffer U901 adds is not proven.
+- The oscillator on the board is an OT2EL4C4JI-111OLP-24.576M. The data sheet used here is for the YSO110TR of the same kind.
+- The interrupt flags are cleared by reading them. Read 0xF0000 once after the switch-on, so that an old flag cannot end the wait at power-off early.

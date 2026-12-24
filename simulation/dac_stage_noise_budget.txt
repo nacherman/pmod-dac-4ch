@@ -1,0 +1,44 @@
+== stage: gain 5.567, low-pass poles 246 and 247 kHz
+response dB rel. 1 kHz: 20k -0.06, 40k -0.23, 56k -0.45, 76k -0.81, 112k -1.66, 152k -2.84, 172k -3.49, 384k -10.53, 1200k -24.99, 6144k -41.33
+load 0.1 nF: loop crossover 13.92 MHz, phase margin 59 deg, peaking 0.00 dB, 40 kHz -0.23 dB
+load 1 nF: loop crossover 10.11 MHz, phase margin 74 deg, peaking 0.00 dB, 40 kHz -0.23 dB
+load 10 nF: loop crossover 9.84 MHz, phase margin 81 deg, peaking 0.00 dB, 40 kHz -0.29 dB
+load 100 nF: loop crossover 9.84 MHz, phase margin 82 deg, peaking 0.00 dB, 40 kHz -4.42 dB
+stage noise 56.5 nV/rtHz at 10 kHz, 11.2 uV in 20 Hz-40 kHz
+  typ: chip 6.2 uV, total 12.8 uV, dynamic range 114.8 dB = 18.8 bit
+  limit: chip 12.4 uV, total 16.7 uV, dynamic range 112.5 dB = 18.4 bit
+offset typ: op-amp 2.8 mV + bias 0.5 mV + chip 0.0 mV
+offset max: op-amp 8.3 mV + bias 1.8 mV + chip 0.6 mV
+chip full scale 1.88/1.98/2.08 V peak (+-5 %): 10.47 V, 11.02 V, 11.58 V; at 40 kHz lowest 10.19 V
+== 3.3 V budget. Load = all channels +10 V DC into R (the DC case is the hardest)
+typ   : LEDs 15.7 mA; quiet, no load 65 -> total 116 mA; 4x10 V DC no load 69 -> total 120 mA; 4x sine 5k 89 -> total 140 mA; 4x DC 5k 107 -> total 158 mA
+max25 : LEDs 14.1 mA; quiet, no load 94 -> total 155 mA; 4x10 V DC no load 99 -> total 160 mA; 4x sine 5k 123 -> total 185 mA; 4x DC 5k 145 -> total 207 mA
+maxT  : LEDs 14.1 mA; quiet, no load 103 -> total 164 mA; 4x10 V DC no load 108 -> total 170 mA; 4x sine 5k 133 -> total 194 mA; 4x DC 5k 155 -> total 216 mA
+RILIM 147k 1 %: 157/183/213 mA; start-up from the plug at most 260 mA (switch LEDs still off)
+  typ: DC current available for loads 23.6 mA -> 1 ch 23.6 mA (372 ohm), 2 ch 11.8 mA (796 ohm), 4 ch 5.9 mA (1643 ohm)
+  max25: DC current available for loads 9.9 mA -> 1 ch 9.9 mA (963 ohm), 2 ch 4.9 mA (1978 ohm), 4 ch 2.5 mA (4006 ohm)
+  maxT: DC current available for loads 8.3 mA -> 1 ch 8.3 mA (1160 ohm), 2 ch 4.1 mA (2371 ohm), 4 ch 2.1 mA (4792 ohm)
+== swing at the lowest rails (VREF 0.49, resistors 1 %), 4 x 10 V DC into 5k
+VO 12.01: rails 11.61/-11.19 V, amplifier limit (0.6 V, p.4) 11.01/-10.59 V, needed 10.10 V; highest VO 12.99 V
+== distortion read from data-sheet curves (typical, 3 Vrms = 4.2 V peak, 2 kohm) scaled by noise gain 5.57; dB
+  OPA2192 fig.26 G=1, 10k: 20 kHz -84, 40 kHz about -72 (extrapolated)
+  OPA2192 fig.26 G=1, 2k: 20 kHz -70, 40 kHz about -58 (extrapolated)
+  OPA1692 fig.18/20 G=1: 20 kHz -103, 40 kHz -77
+  OPA1678 fig.6-7 G=10: 20 kHz -99, 40 kHz about -93 (extrapolated)
+  OPA1662 fig.5-7/5-9 G=10: 20 kHz -100, 40 kHz -94
+  OPA1656 fig.6-7 G=-1: 20 kHz -116, 40 kHz about -110 (extrapolated)
+== images of a full-scale tone: chip filter 80 dB minimum + analog
+  96 kSPS, 20 kHz -> 76 kHz: -80.8 dB = 0.91 mV peak
+  96 kSPS, 40 kHz -> 56 kHz: -80.4 dB = 0.95 mV peak
+  192 kSPS, 20 kHz -> 172 kHz: -83.5 dB = 0.67 mV peak
+  192 kSPS, 40 kHz -> 152 kHz: -82.8 dB = 0.72 mV peak
+== supply start, overload, unplug (averaged model, 147k limiter)
+C typ typ: in limit 0.3 ms, later peak 64 mA, valid 78 ms, end +12.37/-12.46, steady 61 mA, lowest input after 4 ms 3.29 V
+C typ worst: in limit 0.4 ms, later peak 136 mA, valid 92 ms, end +12.27/-12.32, steady 133 mA, lowest input after 4 ms 2.99 V
+C low typ: in limit 0.3 ms, later peak 64 mA, valid 78 ms, end +12.37/-12.46, steady 61 mA, lowest input after 4 ms 3.29 V
+C low worst: in limit 0.3 ms, later peak 135 mA, valid 92 ms, end +12.27/-12.32, steady 133 mA, lowest input after 4 ms 2.99 V
+overload 100 ohm: input 1.51 V (min 1.44, max 1.57), rails +2.3/-2.2; after removal +6.80/-5.84
+unplugged: rails below 10/5/1.5 V after 1.6, 4.0, 5.8 ms
+== unplug: mute against chip supply. 3.3 V side capacitance (effective) 25 uF, currents from the budget
+typ: threshold reached 0.11 ms after unplug, then 0.19 ms until the 1.8 V regulator drops out + 0.16 ms until 1.8 V -10 %; switch opens in 0.1 ms typ / 0.5 ms max
+worst: threshold reached 0.04 ms after unplug, then 0.05 ms until the 1.8 V regulator drops out + 0.16 ms until 1.8 V -10 %; switch opens in 0.1 ms typ / 0.5 ms max
